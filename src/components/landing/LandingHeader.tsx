@@ -1,0 +1,62 @@
+"use client";
+
+import { useState } from "react";
+import BookButton from "./BookButton";
+
+const nav = [
+  { href: "#how-it-works", label: "How it works" },
+  { href: "#plans", label: "Plans" },
+  { href: "#team", label: "Team" },
+  { href: "#insights", label: "Insights" },
+  { href: "#faq", label: "FAQ" },
+];
+
+export default function LandingHeader() {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="fixed inset-x-0 top-0 z-30 bg-navy/85 text-cream backdrop-blur-md border-b border-cream/10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
+        <a href="#top" className="text-lg font-bold tracking-[0.22em]">
+          WEALTHZY
+        </a>
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-8 text-sm text-cream/70">
+          {nav.map((n) => (
+            <a key={n.href} href={n.href} className="hover:text-cream transition">
+              {n.label}
+            </a>
+          ))}
+        </nav>
+        <div className="flex items-center gap-2">
+          <BookButton variant="sand" className="!py-2.5 !px-4 sm:!px-5 whitespace-nowrap">
+            Book a call
+          </BookButton>
+          <button
+            type="button"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+            className="md:hidden p-2 -mr-2"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+            </svg>
+          </button>
+        </div>
+      </div>
+      {open && (
+        <nav aria-label="Mobile" className="md:hidden border-t border-cream/10 px-4 py-2 flex flex-col">
+          {nav.map((n) => (
+            <a
+              key={n.href}
+              href={n.href}
+              onClick={() => setOpen(false)}
+              className="py-3 text-cream/80 border-b border-cream/10 last:border-0"
+            >
+              {n.label}
+            </a>
+          ))}
+        </nav>
+      )}
+    </header>
+  );
+}
