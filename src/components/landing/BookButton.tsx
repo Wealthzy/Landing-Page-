@@ -25,7 +25,7 @@ export default function BookButton({
     <button
       type="button"
       onClick={openBooking}
-      className={`group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sand ${variants[variant]} ${className}`}
+      className={`group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terra-deep ${variants[variant]} ${className}`}
     >
       {children}
       {arrow && (

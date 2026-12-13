@@ -1,33 +1,23 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-});
 
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: {
-    default: "WEALTHZY | Private Wealth & Multi-Family Office",
-    template: "%s | WEALTHZY",
-  },
+  title: "Wealthzy | Wealth that's planned, not sold",
   description:
-    "Private wealth management and multi-family office services for families, founders and institutions.",
+    "One clear plan around your goals, checked every market day, explained in plain words. Book a free 30-minute portfolio review.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${jakarta.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-page text-charcoal font-sans">{children}</body>
+    <html lang="en" className={`${jakarta.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col bg-cream text-navy font-sans">{children}</body>
     </html>
   );
 }

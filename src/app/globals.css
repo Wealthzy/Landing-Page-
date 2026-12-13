@@ -1,42 +1,50 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-page: #f9f8f6;
-  --color-surface: #efe9e3;
-  --color-borderline: #d9cfc7;
-  --color-accent: #c9b59c;
-  --color-accent-hover: #beaa91;
-  --color-charcoal: #1a1918;
-  --color-charcoal-secondary: #2d2a26;
-  --color-muted: #6e6862;
-  --color-placeholder: #9e968f;
   --color-cream: #faf3e0;
   --color-sand: #eabf9f;
   --color-terra: #b68972;
   --color-terra-deep: #8a5d47;
   --color-navy: #1e202d;
-  --font-serif: var(--font-cormorant), Georgia, serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
 }
 
 body {
-  background: var(--color-page);
-  color: var(--color-charcoal);
+  background: var(--color-cream);
+  color: var(--color-navy);
 }
 
 ::selection {
-  background-color: #c9b59c;
-  color: #1a1918;
+  background-color: #eabf9f;
+  color: #1e202d;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
   outline: none;
-  box-shadow: 0 0 0 1px #c9b59c;
+  box-shadow: 0 0 0 2px #b68972;
 }
-
 
 [id] {
   scroll-margin-top: 5rem;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 45s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
 }

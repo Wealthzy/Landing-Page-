@@ -27,7 +27,7 @@ function Card({
     >
       <motion.article
         style={{ scale }}
-        className="w-full origin-top overflow-hidden rounded-[28px] bg-cream text-navy shadow-[0_-12px_40px_rgba(0,0,0,0.25)]"
+        className="w-full origin-top overflow-hidden rounded-[28px] bg-white text-navy border border-navy/10 shadow-[0_-10px_40px_-10px_rgba(30,32,45,0.18)]"
       >
         <div className="grid md:grid-cols-2">
           <div className="p-7 sm:p-10 lg:p-12">
@@ -43,12 +43,12 @@ function Card({
           </div>
           <div className="hidden md:grid place-items-center bg-sand/30 p-10">{item.visual}</div>
         </div>
-        <div className="relative bg-navy/95 text-cream px-7 sm:px-10 lg:px-12 py-7">
-          <span className="absolute -top-5 left-7 sm:left-10 lg:left-12 grid h-10 w-10 place-items-center rounded-full bg-navy text-xs font-bold ring-4 ring-cream">
+        <div className="relative bg-cream border-t border-navy/10 text-navy px-7 sm:px-10 lg:px-12 py-7">
+          <span className="absolute -top-5 left-7 sm:left-10 lg:left-12 grid h-10 w-10 place-items-center rounded-full bg-navy text-cream text-xs font-bold ring-4 ring-white">
             VS
           </span>
-          <p className="mt-2 text-sm font-semibold text-sand">The usual way</p>
-          <p className="mt-1 text-lg sm:text-xl text-cream/70">{item.them}</p>
+          <p className="mt-2 text-sm font-semibold text-terra-deep">The usual way</p>
+          <p className="mt-1 text-lg sm:text-xl text-navy/60">{item.them}</p>
         </div>
       </motion.article>
     </div>

@@ -14,20 +14,20 @@ const nav = [
 export default function LandingHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="fixed inset-x-0 top-0 z-30 bg-navy/85 text-cream backdrop-blur-md border-b border-cream/10">
+    <header className="fixed inset-x-0 top-0 z-30 bg-cream/85 text-navy backdrop-blur-md border-b border-navy/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
         <a href="#top" className="text-lg font-bold tracking-[0.22em]">
           WEALTHZY
         </a>
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-8 text-sm text-cream/70">
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-8 text-sm font-semibold text-navy">
           {nav.map((n) => (
-            <a key={n.href} href={n.href} className="hover:text-cream transition">
+            <a key={n.href} href={n.href} className="transition-colors hover:text-terra-deep">
               {n.label}
             </a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
-          <BookButton variant="sand" className="!py-2.5 !px-4 sm:!px-5 whitespace-nowrap">
+          <BookButton className="!py-2.5 !px-4 sm:!px-5 whitespace-nowrap">
             Book a call
           </BookButton>
           <button
@@ -44,13 +44,13 @@ export default function LandingHeader() {
         </div>
       </div>
       {open && (
-        <nav aria-label="Mobile" className="md:hidden border-t border-cream/10 px-4 py-2 flex flex-col">
+        <nav aria-label="Mobile" className="md:hidden border-t border-navy/10 px-4 py-2 flex flex-col">
           {nav.map((n) => (
             <a
               key={n.href}
               href={n.href}
               onClick={() => setOpen(false)}
-              className="py-3 text-cream/80 border-b border-cream/10 last:border-0"
+              className="py-3 font-semibold text-navy border-b border-navy/10 last:border-0"
             >
               {n.label}
             </a>
