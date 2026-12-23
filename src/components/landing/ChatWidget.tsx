@@ -78,7 +78,7 @@ export default function ChatWidget() {
   const lastBot = [...msgs].reverse().find((m) => m.from === "bot");
 
   return (
-    <div className="fixed bottom-5 right-4 sm:right-6 z-40 flex flex-col items-end">
+    <div className="fixed bottom-4 right-3 sm:bottom-5 sm:right-6 z-40 flex flex-col items-end">
       <AnimatePresence>
         {open && (
           <motion.div
@@ -90,7 +90,7 @@ export default function ChatWidget() {
             exit={{ opacity: 0, scale: 0.9, y: 16 }}
             transition={{ type: "spring", stiffness: 260, damping: 24 }}
             style={{ originX: 1, originY: 1 }}
-            className="mb-4 flex h-[min(560px,calc(100svh-7.5rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-navy/10 bg-cream text-navy shadow-[0_30px_80px_-20px_rgba(30,32,45,0.45)]"
+            className="fixed inset-x-3 top-[4.75rem] bottom-3 sm:static sm:mb-4 flex sm:h-[min(560px,calc(100svh-7.5rem))] sm:w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl border border-navy/10 bg-cream text-navy shadow-[0_30px_80px_-20px_rgba(30,32,45,0.45)]"
           >
             {/* header */}
             <div className="flex items-center gap-3 bg-navy px-4 py-3 text-cream">
@@ -254,9 +254,11 @@ export default function ChatWidget() {
           }}
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.94 }}
-          className="rounded-full drop-shadow-[0_12px_18px_rgba(30,32,45,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terra-deep"
+          className={`${open ? "hidden sm:block" : ""} rounded-full drop-shadow-[0_12px_18px_rgba(30,32,45,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terra-deep`}
         >
-          <SlothFace mood={mood} size={76} leaf={false} />
+          <span className="block h-[60px] w-[60px] sm:h-[76px] sm:w-[76px] [&>svg]:h-full [&>svg]:w-full">
+            <SlothFace mood={mood} size={76} leaf={false} />
+          </span>
         </motion.button>
       </div>
     </div>

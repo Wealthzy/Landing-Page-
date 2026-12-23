@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { MotionConfig, motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { useRef } from "react";
 import BookButton from "./BookButton";
 import { AllocationCard, AssetChip, CheckToast, DonutCard, GoalCard, MarketCard } from "./FinanceWidgets";
@@ -33,6 +33,8 @@ function Floater({ spec, progress }: { spec: FloatSpec; progress: MotionValue<nu
   const y = useTransform(progress, [0, 1], [0, spec.depth]);
   const rotate = useTransform(progress, [0, 1], [spec.rotate, spec.rotate * 2.5]);
   return (
+    // Decorative motion runs even when the OS asks for reduced motion (requested by the client).
+    <MotionConfig reducedMotion="never">
     <motion.div style={{ y, rotate }} className={`absolute z-0 ${spec.pos}`}>
       {/* Entrance: drops in from above and settles. */}
       <motion.div
@@ -40,15 +42,21 @@ function Floater({ spec, progress }: { spec: FloatSpec; progress: MotionValue<nu
         animate={{ opacity: 1, y: 0, rotate: 0 }}
         transition={{ type: "spring", stiffness: 55, damping: 12, delay: spec.delay }}
       >
-        {/* Idle: gentle bob. */}
+        {/* Idle: bob plus a small wiggle so nothing ever sits perfectly still. */}
         <motion.div
           animate={{ y: [0, -12, 0] }}
           transition={{ duration: spec.bob, repeat: Infinity, ease: "easeInOut", delay: spec.delay + 1 }}
         >
-          {spec.node}
+          <motion.div
+            animate={{ rotate: [0, 4, -3.5, 2.5, -1.5, 0], x: [0, 6, -5, 4, -2, 0] }}
+            transition={{ duration: spec.bob * 0.55, repeat: Infinity, ease: "easeInOut", delay: spec.delay + 1.2 }}
+          >
+            {spec.node}
+          </motion.div>
         </motion.div>
       </motion.div>
     </motion.div>
+    </MotionConfig>
   );
 }
 
@@ -78,7 +86,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="inline-flex items-center gap-2 rounded-full border border-navy/15 bg-white/60 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-terra-deep"
+          className="inline-flex items-center gap-2 rounded-full border border-navy/15 bg-white/60 px-3 sm:px-4 py-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em] whitespace-nowrap text-terra-deep"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-terra" />
           Wealth management for ambitious Indians

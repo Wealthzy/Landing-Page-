@@ -22,8 +22,8 @@ function Card({
 
   return (
     <div
-      className={`sticky flex items-start ${index === total - 1 ? "" : "h-[78vh] md:h-[70vh]"}`}
-      style={{ top: `calc(5.5rem + ${index * 1.25}rem)` }}
+      className={`sticky flex items-start ${index === total - 1 ? "" : "h-[62vh] md:h-[70vh]"}`}
+      style={{ top: `calc(5rem + ${index * 1}rem)` }}
     >
       <motion.article
         style={{ scale }}

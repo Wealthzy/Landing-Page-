@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import BookButton from "./BookButton";
+import Logo from "./Logo";
 
 const nav = [
   { href: "#how-it-works", label: "How it works" },
@@ -16,8 +17,8 @@ export default function LandingHeader() {
   return (
     <header className="fixed inset-x-0 top-0 z-30 bg-cream/85 text-navy backdrop-blur-md border-b border-navy/10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-4">
-        <a href="#top" className="text-lg font-bold tracking-[0.22em]">
-          WEALTHZY
+        <a href="#top" aria-label="Wealthzy, back to top" className="shrink-0">
+          <Logo priority />
         </a>
         <nav aria-label="Primary" className="hidden md:flex items-center gap-8 text-sm font-semibold text-navy">
           {nav.map((n) => (

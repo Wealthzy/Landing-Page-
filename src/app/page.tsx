@@ -5,12 +5,14 @@ import Hero from "@/components/landing/Hero";
 import { GoalWidget, OverlapWidget, RebalanceWidget, RiskWidget } from "@/components/landing/FinanceWidgets";
 import Marquee from "@/components/landing/Marquee";
 import LandingHeader from "@/components/landing/LandingHeader";
+import Logo from "@/components/landing/Logo";
 import NewsletterForm from "@/components/landing/NewsletterForm";
 import Reveal from "@/components/landing/Reveal";
-import ScrollFillText from "@/components/landing/ScrollFillText";
+import TypewriterText from "@/components/landing/TypewriterText";
 import SmoothScroll from "@/components/landing/SmoothScroll";
 import StackCards, { type StackItem } from "@/components/landing/StackCards";
 import ChatWidget from "@/components/landing/ChatWidget";
+import PromiseLine from "@/components/landing/PromiseLine";
 
 export const metadata: Metadata = {
   title: { absolute: "Wealthzy | Wealth that's planned, not sold" },
@@ -148,35 +150,40 @@ export default function HomePage() {
             </section>
 
             {/* ---------- Toolkit: small advisory widgets ---------- */}
-            <section className="bg-cream py-24 lg:py-32">
+            <section className="bg-cream py-16 sm:py-24 lg:py-32">
               <div className={wrap}>
                 <Reveal className="flex flex-wrap items-end justify-between gap-6">
                   <div>
                     <p className={`${kicker} text-terra-deep`}>Inside every plan</p>
                     <h2 className={`mt-4 ${title}`}>
                       Everything your money needs.
-                      <br />
+                      {" "}<br className="hidden sm:block" />
                       In one plan.
                     </h2>
                   </div>
                   <p className="max-w-xs text-navy/60">Checked every market day. Explained the day anything changes.</p>
                 </Reveal>
-                <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                <div
+                  data-lenis-prevent-touch
+                  className="mt-10 sm:mt-14 -mx-4 px-4 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:grid sm:gap-5 sm:overflow-visible sm:pb-0 sm:grid-cols-2 lg:grid-cols-4"
+                >
                   {[RiskWidget, GoalWidget, RebalanceWidget, OverlapWidget].map((W, i) => (
-                    <Reveal key={i} delay={i * 0.1} className="h-full">
+                    <Reveal key={i} delay={i * 0.1} className="h-full w-[82%] shrink-0 snap-center sm:w-auto">
                       <W />
                     </Reveal>
                   ))}
                 </div>
-                <p className="mt-6 text-xs text-navy/45">Illustrative examples, not client data.</p>
+                <p className="mt-6 text-xs text-navy/45">
+                  <span className="sm:hidden">Swipe to see more. </span>Illustrative examples, not client data.
+                </p>
               </div>
             </section>
 
             {/* ---------- Manifesto (scroll-filled) ---------- */}
-            <section className="bg-sand/50 text-navy py-28 lg:py-44">
+            <section className="bg-sand/50 text-navy py-20 sm:py-28 lg:py-44">
               <div className={`${wrap} max-w-5xl`}>
-                <ScrollFillText
-                  className="text-3xl sm:text-4xl lg:text-[3.25rem] font-semibold leading-[1.2] tracking-tight"
+                <TypewriterText
+                  className="text-[1.65rem] sm:text-4xl lg:text-[3.25rem] font-semibold leading-[1.2] tracking-tight"
                   text="Most wealth management in India is sold, not planned. A dozen funds you can't explain. Calls when there's something to sell, silence when markets fall. You're not the problem. The model is."
                 />
                 <Reveal className="mt-12 flex items-center gap-4">
@@ -190,12 +197,13 @@ export default function HomePage() {
             </section>
 
             {/* ---------- How we're different (stacked cards) ---------- */}
-            <section className="relative bg-cream text-navy py-24 lg:py-32">
+            <section className="relative bg-cream text-navy pb-16 sm:pb-24 lg:pb-32">
+              <PromiseLine />
               <div className={wrap}>
                 <Reveal>
-                  <h2 className={`${title} text-center !text-5xl sm:!text-6xl lg:!text-7xl`}>
+                  <h2 className={`${title} text-center !text-4xl sm:!text-6xl lg:!text-7xl`}>
                     How Wealthzy does
-                    <br />
+                    {" "}<br className="hidden sm:block" />
                     things differently
                   </h2>
                 </Reveal>
@@ -206,22 +214,22 @@ export default function HomePage() {
             </section>
 
             {/* ---------- How it works ---------- */}
-            <section id="how-it-works" className="bg-sand/50 py-24 lg:py-36">
+            <section id="how-it-works" className="bg-sand/50 py-16 sm:py-24 lg:py-36">
               <div className={wrap}>
                 <Reveal>
                   <p className={`${kicker} text-terra-deep`}>How it works</p>
                   <h2 className={`mt-4 ${title}`}>
                     Three steps.
-                    <br />
+                    {" "}<br className="hidden sm:block" />
                     One clear plan.
                   </h2>
                 </Reveal>
-                <ol className="mt-16 grid gap-px overflow-hidden rounded-3xl bg-navy/10 md:grid-cols-3">
+                <ol className="mt-10 sm:mt-16 grid gap-px overflow-hidden rounded-3xl bg-navy/10 md:grid-cols-3">
                   {steps.map(([t, d], i) => (
-                    <Reveal as="li" key={t} delay={i * 0.12} className="bg-cream p-8 lg:p-10">
-                      <span className="text-6xl font-semibold tracking-tight text-terra">0{i + 1}</span>
-                      <h3 className="mt-8 text-2xl font-semibold tracking-tight">{t}</h3>
-                      <p className="mt-2 text-navy/60">{d}</p>
+                    <Reveal as="li" key={t} delay={i * 0.12} className="bg-cream p-6 sm:p-8 lg:p-10 grid grid-cols-[auto_1fr] gap-x-5 md:block">
+                      <span className="row-span-2 text-4xl sm:text-6xl font-semibold tracking-tight text-terra">0{i + 1}</span>
+                      <h3 className="md:mt-8 text-xl sm:text-2xl font-semibold tracking-tight">{t}</h3>
+                      <p className="mt-1 md:mt-2 text-navy/60">{d}</p>
                     </Reveal>
                   ))}
                 </ol>
@@ -232,12 +240,12 @@ export default function HomePage() {
             </section>
 
             {/* ---------- Sample update ---------- */}
-            <section className="bg-cream py-24 lg:py-36">
+            <section className="bg-cream py-16 sm:py-24 lg:py-36">
               <div className={`${wrap} grid gap-14 lg:grid-cols-2 items-center`}>
                 <Reveal>
                   <h2 className={title}>
                     No forty-page report.
-                    <br />
+                    {" "}<br className="hidden sm:block" />
                     <span className="text-terra-deep">Just this.</span>
                   </h2>
                   <p className="mt-6 max-w-md text-lg text-navy/60">What you hear from us when markets move.</p>
@@ -262,12 +270,12 @@ export default function HomePage() {
             </section>
 
             {/* ---------- Solutions ---------- */}
-            <section id="plans" className="bg-sand/50 text-navy py-24 lg:py-36">
+            <section id="plans" className="bg-sand/50 text-navy py-16 sm:py-24 lg:py-36">
               <div className={wrap}>
                 <Reveal>
                   <h2 className={title}>
                     How Wealthzy
-                    <br />
+                    {" "}<br className="hidden sm:block" />
                     can help you
                   </h2>
                 </Reveal>
@@ -276,7 +284,7 @@ export default function HomePage() {
                     <p className={`${kicker} text-terra-deep`}>Already investing</p>
                     <h3 className="mt-4 text-3xl lg:text-4xl font-semibold tracking-tight">
                       Fix what you have
-                      <br />
+                      {" "}<br className="hidden sm:block" />
                       before you add more
                     </h3>
                     <ul className="mt-8 space-y-4 text-navy/75">
@@ -292,7 +300,7 @@ export default function HomePage() {
                     <p className={`${kicker} text-navy/60`}>Ready for a full plan</p>
                     <h3 className="mt-4 text-3xl lg:text-4xl font-semibold tracking-tight">
                       Managed plans built
-                      <br />
+                      {" "}<br className="hidden sm:block" />
                       around your goal
                     </h3>
                     <ul className="mt-8 space-y-4 text-navy/75">
@@ -309,12 +317,12 @@ export default function HomePage() {
             </section>
 
             {/* ---------- Who we work with ---------- */}
-            <section className="bg-cream py-24 lg:py-36">
+            <section className="bg-cream py-16 sm:py-24 lg:py-36">
               <div className={wrap}>
                 <Reveal>
                   <h2 className={title}>
                     Built for people too busy
-                    <br />
+                    {" "}<br className="hidden sm:block" />
                     to watch markets all day.
                   </h2>
                 </Reveal>
@@ -330,22 +338,24 @@ export default function HomePage() {
             </section>
 
             {/* ---------- Team ---------- */}
-            <section id="team" className="bg-sand/50 py-24 lg:py-36">
+            <section id="team" className="bg-sand/50 py-16 sm:py-24 lg:py-36">
               <div className={wrap}>
                 <Reveal>
                   <h2 className={title}>
                     Meet the people
-                    <br />
+                    {" "}<br className="hidden sm:block" />
                     behind your plan
                   </h2>
                 </Reveal>
-                <div className="mt-16 grid gap-6 md:grid-cols-3">
+                <div className="mt-10 sm:mt-16 grid gap-4 sm:gap-6 md:grid-cols-3">
                   {team.map(([role, bio], i) => (
-                    <Reveal key={role} delay={i * 0.1} className="rounded-3xl bg-cream p-7">
-                      <div className="aspect-[4/3] rounded-2xl bg-sand/50 grid place-items-center text-navy/40 text-sm">[Photo]</div>
-                      <p className="mt-6 text-xl font-semibold tracking-tight">[Name]</p>
-                      <p className="text-sm font-semibold text-terra-deep">{role}</p>
-                      <p className="mt-3 text-navy/60">{bio}</p>
+                    <Reveal key={role} delay={i * 0.1} className="rounded-3xl bg-cream p-5 sm:p-7 grid grid-cols-[5.5rem_1fr] gap-x-4 items-start md:block">
+                      <div className="aspect-square md:aspect-[4/3] rounded-2xl bg-sand/50 grid place-items-center text-navy/40 text-xs sm:text-sm">[Photo]</div>
+                      <div>
+                        <p className="md:mt-6 text-lg sm:text-xl font-semibold tracking-tight">[Name]</p>
+                        <p className="text-sm font-semibold text-terra-deep">{role}</p>
+                        <p className="mt-2 sm:mt-3 text-sm sm:text-base text-navy/60">{bio}</p>
+                      </div>
                     </Reveal>
                   ))}
                 </div>
@@ -353,7 +363,7 @@ export default function HomePage() {
                 <Reveal className="mt-6 rounded-[28px] bg-white border border-navy/10 text-navy p-8 lg:p-12 grid gap-10 lg:grid-cols-[1.1fr_1fr] items-center">
                   <h3 className="text-3xl lg:text-4xl font-semibold tracking-tight">
                     One dedicated partner
-                    <br />
+                    {" "}<br className="hidden sm:block" />
                     who knows your story
                   </h3>
                   <ul className="space-y-4 text-navy/75">
@@ -366,12 +376,12 @@ export default function HomePage() {
             </section>
 
             {/* ---------- FAQ ---------- */}
-            <section id="faq" className="bg-cream py-24 lg:py-36">
+            <section id="faq" className="bg-cream py-16 sm:py-24 lg:py-36">
               <div className={`${wrap} grid gap-12 lg:grid-cols-[1fr_1.4fr]`}>
                 <Reveal>
                   <h2 className={title}>
                     Questions,
-                    <br />
+                    {" "}<br className="hidden sm:block" />
                     answered.
                   </h2>
                   <p className="mt-6 text-navy/60">Still unsure? Ask us on the call.</p>
@@ -391,7 +401,7 @@ export default function HomePage() {
             </section>
 
             {/* ---------- Insights ---------- */}
-            <section id="insights" className="bg-sand/50 py-24 lg:py-36">
+            <section id="insights" className="bg-sand/50 py-16 sm:py-24 lg:py-36">
               <div className={wrap}>
                 <Reveal className="flex flex-wrap items-end justify-between gap-6">
                   <h2 className={title}>Insights for you</h2>
@@ -399,7 +409,7 @@ export default function HomePage() {
                 </Reveal>
                 <div className="mt-12 grid gap-6 md:grid-cols-3">
                   {insights.map(([tag, t], i) => (
-                    <Reveal key={tag} delay={i * 0.1} className="group rounded-3xl bg-white border border-navy/10 text-navy p-7 min-h-64 hover:border-terra flex flex-col justify-between transition-transform duration-500 hover:-translate-y-1">
+                    <Reveal key={tag} delay={i * 0.1} className="group rounded-3xl bg-white border border-navy/10 text-navy p-6 sm:p-7 min-h-44 sm:min-h-64 hover:border-terra flex flex-col justify-between transition-transform duration-500 hover:-translate-y-1">
                       <p className={`${kicker} text-terra-deep`}>{tag}</p>
                       <h3 className="text-2xl font-semibold leading-snug tracking-tight">{t}</h3>
                     </Reveal>
@@ -409,12 +419,12 @@ export default function HomePage() {
             </section>
 
             {/* ---------- Final CTA ---------- */}
-            <section className="relative overflow-hidden bg-cream text-navy py-28 lg:py-44 text-center">
+            <section className="relative overflow-hidden bg-cream text-navy py-20 sm:py-28 lg:py-44 text-center">
               <div className={`${wrap} relative z-10`}>
                 <Reveal>
                   <h2 className="text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.05] tracking-[-0.02em] text-balance">
                     You&apos;re building your future.
-                    <br />
+                    {" "}<br className="hidden sm:block" />
                     <span className="text-terra-deep">We&apos;ll make sure your money keeps up.</span>
                   </h2>
                   <p className="mt-6 text-lg text-navy/60">A free review of the portfolio you already have. One call.</p>
@@ -449,7 +459,7 @@ export default function HomePage() {
             <div className={`${wrap} py-14`}>
               <div className="flex flex-wrap items-end justify-between gap-6">
                 <div>
-                  <p className="text-lg font-bold tracking-[0.22em] text-navy">WEALTHZY</p>
+                  <Logo />
                   <p className="mt-2 text-sm">Wealth management that&apos;s planned, not sold.</p>
                 </div>
                 <BookButton arrow>Book a call</BookButton>

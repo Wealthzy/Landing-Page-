@@ -178,8 +178,8 @@ export function CheckToast() {
 
 export function AssetChip({ label, color }: { label: string; color: string }) {
   return (
-    <span className={`${floatCard} inline-flex items-center gap-2 !rounded-full px-4 py-2 text-sm font-semibold`}>
-      <span className="h-2.5 w-2.5 rounded-full" style={{ background: color }} />
+    <span className={`${floatCard} inline-flex items-center gap-2.5 !rounded-full px-6 py-3 text-base lg:text-lg font-semibold`}>
+      <span className="h-3.5 w-3.5 rounded-full" style={{ background: color }} />
       {label}
     </span>
   );
