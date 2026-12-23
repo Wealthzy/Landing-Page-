@@ -94,9 +94,11 @@ const audiences = [
 ];
 
 const team = [
-  ["Founder", "Portfolio strategy. Evidence first, products last."],
-  ["Head of Investments", "Asset allocation and daily portfolio reviews."],
-  ["Head of Client Success", "Planning and reviews. You always know where you stand."],
+  ["Rajesh Choudhary", "Founder"],
+  ["Shubham Singh", "Business Head (Non-Advisory), Business Development & Operations"],
+  ["Drishti Thakar", "Research & Operations Associate"],
+  ["Vedant Singh", "Independent Tech & Systems Consultant"],
+  ["Priyanka Choudhary", "Legal Consultant"],
 ];
 
 const faqs = [
@@ -189,7 +191,7 @@ export default function HomePage() {
                 <Reveal className="mt-12 flex items-center gap-4">
                   <span className="grid h-12 w-12 place-items-center rounded-full bg-navy text-cream font-bold">W</span>
                   <div>
-                    <p className="font-semibold">[Founder name]</p>
+                    <p className="font-semibold">Rajesh Choudhary</p>
                     <p className="text-sm text-navy/55">Founder, Wealthzy</p>
                   </div>
                 </Reveal>
@@ -347,14 +349,14 @@ export default function HomePage() {
                     behind your plan
                   </h2>
                 </Reveal>
-                <div className="mt-10 sm:mt-16 grid gap-4 sm:gap-6 md:grid-cols-3">
-                  {team.map(([role, bio], i) => (
-                    <Reveal key={role} delay={i * 0.1} className="rounded-3xl bg-cream p-5 sm:p-7 grid grid-cols-[5.5rem_1fr] gap-x-4 items-start md:block">
-                      <div className="aspect-square md:aspect-[4/3] rounded-2xl bg-sand/50 grid place-items-center text-navy/40 text-xs sm:text-sm">[Photo]</div>
-                      <div>
-                        <p className="md:mt-6 text-lg sm:text-xl font-semibold tracking-tight">[Name]</p>
-                        <p className="text-sm font-semibold text-terra-deep">{role}</p>
-                        <p className="mt-2 sm:mt-3 text-sm sm:text-base text-navy/60">{bio}</p>
+                <div className="mt-10 sm:mt-16 grid gap-4 sm:gap-5 grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+                  {team.map(([name, role], i) => (
+                    <Reveal key={name} delay={i * 0.08} className="rounded-3xl bg-cream p-4 sm:p-5 flex flex-col">
+                      {/* Photo slot: swap for <Image src="/team/..." /> when photos are ready. */}
+                      <div className="aspect-[4/5] rounded-2xl bg-sand/50 grid place-items-center text-navy/35 text-xs">Photo</div>
+                      <div className="mt-4 flex flex-1 flex-col justify-end">
+                        <p className="text-xs sm:text-sm font-semibold text-terra-deep text-pretty">{role}</p>
+                        <p className="mt-1 text-base sm:text-lg font-semibold tracking-tight">{name}</p>
                       </div>
                     </Reveal>
                   ))}
