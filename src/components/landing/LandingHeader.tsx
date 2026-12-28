@@ -10,6 +10,7 @@ const nav = [
   { href: "#team", label: "Team" },
   { href: "#insights", label: "Insights" },
   { href: "#faq", label: "FAQ" },
+  { href: "#early-access", label: "Early access" },
 ];
 
 export default function LandingHeader() {

@@ -6,6 +6,7 @@ import { GoalWidget, OverlapWidget, RebalanceWidget, RiskWidget } from "@/compon
 import Marquee from "@/components/landing/Marquee";
 import LandingHeader from "@/components/landing/LandingHeader";
 import Logo from "@/components/landing/Logo";
+import EarlyAccessForm from "@/components/landing/EarlyAccessForm";
 import NewsletterForm from "@/components/landing/NewsletterForm";
 import Reveal from "@/components/landing/Reveal";
 import TypewriterText from "@/components/landing/TypewriterText";
@@ -134,6 +135,40 @@ export default function HomePage() {
           <main id="top">
             {/* ---------- Hero with floating finance pieces ---------- */}
             <Hero />
+
+            {/* ---------- Early access ---------- */}
+            <section id="early-access" className="bg-sand/50 text-navy py-16 sm:py-24 lg:py-32">
+              <div className={`${wrap} grid gap-10 lg:grid-cols-[1fr_1.05fr] items-center`}>
+                <Reveal>
+                  <p className="inline-flex items-center gap-2 rounded-full border border-navy/15 bg-white/60 px-3 py-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-terra-deep">
+                    <span className="relative flex h-2 w-2">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-terra opacity-60 motion-reduce:hidden" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-terra-deep" />
+                    </span>
+                    Launching soon
+                  </p>
+                  <h2 className={`mt-5 ${title}`}>
+                    Be first in line
+                    {" "}<br className="hidden sm:block" />
+                    when we open.
+                  </h2>
+                  <p className="mt-5 max-w-md text-lg text-navy/60">
+                    Join the early access list. We&apos;ll let you know the day Wealthzy opens, before anyone else.
+                  </p>
+                  <ul className="mt-8 grid gap-3 text-navy/75">
+                    {["First to get a slot when we open", "A launch-day note from the team", "No spam. Leave the list anytime"].map((t) => (
+                      <li key={t} className="flex items-center gap-3">
+                        <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white text-terra-deep text-xs font-bold">✓</span>
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+                <Reveal delay={0.1}>
+                  <EarlyAccessForm />
+                </Reveal>
+              </div>
+            </section>
 
             {/* ---------- Services band ---------- */}
             <section aria-label="What a Wealthzy plan covers" className="bg-sand text-navy border-y border-navy/10 py-5">
@@ -478,7 +513,12 @@ export default function HomePage() {
                 number] · [Registered office address] · [Compliance officer name, email and phone] · [Grievance redressal /
                 SCORES link]
               </p>
-              <p className="mt-6 text-xs text-navy/50">© {new Date().getFullYear()} Wealthzy. All rights reserved.</p>
+              <div className="mt-6 flex items-center justify-between gap-4 text-xs text-navy/50">
+                <p>© {new Date().getFullYear()} Wealthzy. All rights reserved.</p>
+                <a href="/admin" rel="nofollow" className="text-navy/40 underline-offset-4 hover:text-navy hover:underline">
+                  Admin
+                </a>
+              </div>
             </div>
           </footer>
         </div>
