@@ -19,11 +19,11 @@ export const starterChips = [
   "Is my data safe?",
 ];
 
-// Opening messages: who Zy is, then why a sloth.
+// Opening messages: who Zy is, then why a peacock.
 export const intro: Reply[] = [
-  { text: "hey, i'm zy 🦥 wealthzy's sloth. i move slow, but i answer fast." },
+  { text: "hey, i'm zy 🦚 wealthzy's peacock. ask me how wealthzy works." },
   {
-    text: "why a sloth? sloths don't panic. they don't rush. they hang on through every storm. that's how wealth actually grows: a clear plan, patience, and no knee-jerk moves when markets wobble. we do the daily watching, so you can stay chill.",
+    text: "why a peacock? it's india's national bird, and it carries a hundred eyes on its feathers. that's our job: eyes on your portfolio every market day, so nothing slips past. and a peacock never rushes. it shows its colours when the moment is right. that's how we plan: patiently, and out in the open.",
   },
   { text: "ask me anything about wealthzy.", chips: starterChips },
 ];
@@ -37,7 +37,7 @@ const adviceGuard: Intent = {
     "multibagger", "guaranteed", "guarantee", "returns will", "how much return", "target price",
   ],
   reply: {
-    text: "i can't tell you what to buy or sell, i'm just the faq sloth. but our team can look at your actual portfolio with you on a free 30-min call.",
+    text: "i can't tell you what to buy or sell, i'm just the faq peacock. but our team can look at your actual portfolio with you on a free 30-min call.",
     cta: true,
   },
 };
@@ -51,13 +51,13 @@ const intents: Intent[] = [
   {
     id: "thanks",
     keywords: ["thanks", "thank you", "thx", "ty", "cool", "great", "awesome", "nice"],
-    reply: { text: "anytime. slow and steady, remember 🦥", chips: ["Book a call"] },
+    reply: { text: "anytime. we'll keep an eye on things 🦚", chips: ["Book a call"] },
   },
   {
     id: "zy",
-    keywords: ["who are you", "your name", "are you a bot", "are you human", "why sloth", "sloth", "zy"],
+    keywords: ["who are you", "your name", "are you a bot", "are you human", "why peacock", "peacock", "mascot", "zy"],
     reply: {
-      text: "i'm zy, wealthzy's sloth. sloths don't panic, don't rush, and hang on through every storm. that's how wealth grows too: a clear plan and patience. i answer questions about wealthzy. i'm not a human or an adviser.",
+      text: "i'm zy, wealthzy's peacock. a peacock keeps a hundred eyes open, and we keep an eye on your portfolio every market day. i answer questions about wealthzy. i'm not a human or an adviser.",
       chips: starterChips,
     },
   },

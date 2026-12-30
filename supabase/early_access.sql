@@ -11,9 +11,9 @@ create table if not exists public.early_access (
   constraint early_access_contact_required check (email is not null or phone is not null)
 );
 
--- One signup per email and per phone number.
-create unique index if not exists early_access_email_key on public.early_access (lower(email)) where email is not null;
-create unique index if not exists early_access_phone_key on public.early_access (phone) where phone is not null;
+-- Every submission is kept; repeats are flagged in /admin. Plain indexes for fast lookups.
+create index if not exists early_access_email_idx on public.early_access (lower(email)) where email is not null;
+create index if not exists early_access_phone_idx on public.early_access (phone) where phone is not null;
 
 -- Row Level Security: the website (publishable key) may only ADD rows.
 -- Nobody can read, change or delete the list with that key. You see it in Table Editor.

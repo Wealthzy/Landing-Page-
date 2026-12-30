@@ -22,10 +22,8 @@ async function saveToSupabase(url: string, key: string, entry: Entry) {
     body: JSON.stringify(entry),
     cache: "no-store",
   });
-  if (res.ok) return "saved" as const;
-  // 409 = unique email/phone already on the list. Treat as success so we don't reveal who signed up.
-  if (res.status === 409) return "duplicate" as const;
-  throw new Error(`supabase ${res.status}: ${await res.text()}`);
+  // Any failure (including a 409 from an old unique index) is an error, never a silent "success".
+  if (!res.ok) throw new Error(`supabase ${res.status}: ${await res.text()}`);
 }
 
 /**

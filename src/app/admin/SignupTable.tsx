@@ -21,6 +21,17 @@ export default function SignupTable({ rows }: { rows: Signup[] }) {
   const [q, setQ] = useState("");
   // Signup number: oldest is #1. Rows arrive newest first.
   const number = useMemo(() => new Map(rows.map((r, i) => [r.id, rows.length - i])), [rows]);
+  // A row is a "repeat" if an older row already used the same email or phone.
+  const repeats = useMemo(() => {
+    const seen = new Set<string>();
+    const out = new Set<number>();
+    for (const r of [...rows].reverse()) {
+      const keys = [r.email && `e:${r.email.toLowerCase()}`, r.phone && `p:${r.phone}`].filter(Boolean) as string[];
+      if (keys.some((k) => seen.has(k))) out.add(r.id);
+      keys.forEach((k) => seen.add(k));
+    }
+    return out;
+  }, [rows]);
   const filtered = useMemo(() => {
     const s = q.trim().toLowerCase();
     if (!s) return rows;
@@ -76,7 +87,17 @@ export default function SignupTable({ rows }: { rows: Signup[] }) {
               {filtered.map((r) => (
                 <tr key={r.id} className="border-t border-navy/5 hover:bg-cream/30">
                   <td className="px-5 py-3.5 text-navy/40 tabular-nums">{number.get(r.id)}</td>
-                  <td className="px-5 py-3.5 font-semibold text-navy">{r.name}</td>
+                  <td className="px-5 py-3.5 font-semibold text-navy">
+                    {r.name}
+                    {repeats.has(r.id) && (
+                      <span
+                        title="This email or phone signed up before"
+                        className="ml-2 rounded-full bg-sand/60 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-terra-deep"
+                      >
+                        Repeat
+                      </span>
+                    )}
+                  </td>
                   <td className="px-5 py-3.5">
                     {r.email ? (
                       <a href={`mailto:${r.email}`} className="text-navy hover:text-terra-deep">

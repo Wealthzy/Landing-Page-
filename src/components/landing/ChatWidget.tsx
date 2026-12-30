@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import { useBooking } from "./BookingProvider";
 import { answer, intro, type Reply } from "./chatbot";
-import SlothFace, { type SlothMood } from "./SlothFace";
+import ZyAvatar, { type ZyMood } from "./ZyAvatar";
 
 type Msg = { id: number; from: "bot" | "user"; reply: Reply };
 
@@ -74,7 +74,7 @@ export default function ChatWidget() {
     );
   }
 
-  const mood: SlothMood = typing ? "thinking" : happy ? "happy" : hover || open ? "hover" : "idle";
+  const mood: ZyMood = typing ? "thinking" : happy ? "happy" : hover || open ? "hover" : "idle";
   const lastBot = [...msgs].reverse().find((m) => m.from === "bot");
 
   return (
@@ -84,7 +84,7 @@ export default function ChatWidget() {
           <motion.div
             key="panel"
             role="dialog"
-            aria-label="Chat with Zy, the Wealthzy FAQ sloth"
+            aria-label="Chat with Zy, the Wealthzy FAQ peacock"
             initial={{ opacity: 0, scale: 0.85, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 16 }}
@@ -95,11 +95,11 @@ export default function ChatWidget() {
             {/* header */}
             <div className="flex items-center gap-3 bg-navy px-4 py-3 text-cream">
               <span className="grid h-11 w-11 place-items-center rounded-full bg-cream/10">
-                <SlothFace mood={mood} size={40} />
+                <ZyAvatar mood={mood} size={51} />
               </span>
               <div className="flex-1">
                 <p className="font-semibold leading-tight">Zy</p>
-                <p className="text-xs text-cream/60">{typing ? "thinking, slowly…" : "Wealthzy FAQ sloth"}</p>
+                <p className="text-xs text-cream/60">{typing ? "looking into it…" : "Wealthzy FAQ peacock"}</p>
               </div>
               <button
                 type="button"
@@ -122,7 +122,7 @@ export default function ChatWidget() {
                 >
                   {m.from === "bot" && (
                     <span className="shrink-0">
-                      <SlothFace size={30} mood="hover" leaf={false} />
+                      <ZyAvatar size={35} mood="idle" />
                     </span>
                   )}
                   <div className="max-w-[82%]">
@@ -150,7 +150,7 @@ export default function ChatWidget() {
               {typing && (
                 <div className="flex items-end gap-2">
                   <span className="shrink-0">
-                    <SlothFace size={30} mood="thinking" leaf={false} />
+                    <ZyAvatar size={35} mood="thinking" />
                   </span>
                   <div className="flex gap-1 rounded-2xl rounded-bl-sm border border-navy/10 bg-white px-4 py-3.5">
                     {[0, 1, 2].map((i) => (
@@ -232,7 +232,7 @@ export default function ChatWidget() {
               exit={{ opacity: 0, x: 12, scale: 0.9 }}
               className="hidden sm:block rounded-2xl rounded-br-sm border border-navy/10 bg-white px-4 py-2.5 text-sm font-medium shadow-lg"
             >
-              got a question? ask zy 🦥
+              got a question? ask zy 🦚
             </motion.button>
           )}
         </AnimatePresence>
@@ -240,7 +240,7 @@ export default function ChatWidget() {
         {/* the floating face */}
         <motion.button
           type="button"
-          aria-label={open ? "Close chat with Zy" : "Chat with Zy, the Wealthzy FAQ sloth"}
+          aria-label={open ? "Close chat with Zy" : "Chat with Zy, the Wealthzy FAQ peacock"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
           onMouseEnter={() => setHover(true)}
@@ -256,9 +256,7 @@ export default function ChatWidget() {
           whileTap={{ scale: 0.94 }}
           className={`${open ? "hidden sm:block" : ""} rounded-full drop-shadow-[0_12px_18px_rgba(30,32,45,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terra-deep`}
         >
-          <span className="block h-[60px] w-[60px] sm:h-[76px] sm:w-[76px] [&>svg]:h-full [&>svg]:w-full">
-            <SlothFace mood={mood} size={76} leaf={false} />
-          </span>
+          <ZyAvatar mood={mood} size={97} priority className="h-[78px] w-[78px] sm:h-[97px] sm:w-[97px]" />
         </motion.button>
       </div>
     </div>
